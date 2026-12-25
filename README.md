@@ -27,7 +27,7 @@ Aplikasi web berbasis **PHP native (PDO) + MySQL + Bootstrap 5** untuk mengelola
 3. Edit `config.php`, sesuaikan:
    ```php
    define('DB_HOST', 'localhost');
-   define('DB_NAME', 'services_elektronic');
+   define('DB_NAME', 'service_elektronic');
    define('DB_USER', 'root');
    define('DB_PASS', '');
    define('BASE_URL', '/service-elektronik'); // sesuaikan folder/subdomain Anda
@@ -119,7 +119,7 @@ Setiap perangkat punya data sendiri-sendiri:
 
 Sedangkan yang berlaku untuk keseluruhan invoice: pelanggan, tanggal masuk, diskon, status pembayaran & jumlah dibayar. Total invoice dihitung otomatis dari jumlah semua perangkat di dalamnya.
 
-> **Sudah pernah install versi sebelumnya dengan data sungguhan?** JANGAN import ulang `database.sql` (akan menghapus data lama). Jalankan **`perbaiki_migrasi.sql`** — **backup database dulu** (`mysqldump -u root -p services_elektronic > backup.sql`), lalu jalankan file tersebut. Skrip ini otomatis mendeteksi nama foreign key & kondisi tabel Anda saat ini (tidak perlu tebak-tebak manual), **aman dijalankan berkali-kali** meski sebagian migrasi sudah pernah berjalan sebelumnya — jadi cocok dipakai baik untuk migrasi pertama kali maupun untuk memperbaiki migrasi yang sempat gagal/macet di tengah jalan. Data pelanggan, sparepart, dan riwayat transaksi lama akan tetap ada, otomatis dikonversi jadi 1 perangkat per invoice lama.
+> **Sudah pernah install versi sebelumnya dengan data sungguhan?** JANGAN import ulang `database.sql` (akan menghapus data lama). Jalankan **`perbaiki_migrasi.sql`** — **backup database dulu** (`mysqldump -u root -p service_elektronic > backup.sql`), lalu jalankan file tersebut. Skrip ini otomatis mendeteksi nama foreign key & kondisi tabel Anda saat ini (tidak perlu tebak-tebak manual), **aman dijalankan berkali-kali** meski sebagian migrasi sudah pernah berjalan sebelumnya — jadi cocok dipakai baik untuk migrasi pertama kali maupun untuk memperbaiki migrasi yang sempat gagal/macet di tengah jalan. Data pelanggan, sparepart, dan riwayat transaksi lama akan tetap ada, otomatis dikonversi jadi 1 perangkat per invoice lama.
 
 ## 8. Invoice + TTE (Tanda Tangan Elektronik & QR Code)
 
@@ -200,7 +200,7 @@ Data ini otomatis dipakai di seluruh aplikasi (judul halaman, sidebar, invoice c
 
 Menu **Backup & Restore** (khusus role **admin**) untuk mengamankan data:
 
-- **Backup** — membuat file `.sql` berisi seluruh struktur & data database, dibuat murni pakai PHP (PDO), **tidak butuh command `mysqldump`** sehingga tetap jalan di shared hosting yang mematikan `shell_exec`/`exec`. Nama file otomatis pakai tanggal & jam, contoh: `backup_services_elektronic_20260819_143205.sql`. File tersimpan di server (folder `backups/`, diproteksi `.htaccess` supaya tidak bisa diakses langsung lewat URL) dan bisa diunduh kapan saja lewat menu ini.
+- **Backup** — membuat file `.sql` berisi seluruh struktur & data database, dibuat murni pakai PHP (PDO), **tidak butuh command `mysqldump`** sehingga tetap jalan di shared hosting yang mematikan `shell_exec`/`exec`. Nama file otomatis pakai tanggal & jam, contoh: `backup_service_elektronic_20260819_143205.sql`. File tersimpan di server (folder `backups/`, diproteksi `.htaccess` supaya tidak bisa diakses langsung lewat URL) dan bisa diunduh kapan saja lewat menu ini.
 - **Restore** — upload file `.sql` hasil backup untuk mengembalikan/menimpa database. **Ini tindakan destruktif** (menghapus seluruh data saat ini), makanya wajib ketik kalimat konfirmasi dulu sebelum tombol restore aktif, plus ada dialog konfirmasi terakhir.
 
 ⚠️ **Catatan penting soal restore:** Perintah `CREATE TABLE`/`DROP TABLE` di MySQL otomatis ter-commit sendiri (tidak bisa "dibatalkan tengah jalan" seperti data biasa), jadi proses restore tidak 100% bisa di-rollback kalau gagal di tengah. **Selalu buat backup terbaru dulu sebelum melakukan restore**, dan pastikan file yang diupload memang backup yang valid dari menu ini.
