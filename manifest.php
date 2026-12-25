@@ -10,7 +10,7 @@ echo json_encode([
     'id' => BASE_URL . '/',
     'name' => $namaApp,
     'short_name' => 'ServiceKu',
-    'description' => 'Sistem pencatatan service elektronik, stok sparepart, dan laporan keuangan.',
+    'description' => 'Sistem pencatatan service elektronic, stok sparepart, dan laporan keuangan.',
     'start_url' => BASE_URL . '/index.php',
     'scope' => BASE_URL . '/',
     'display' => 'standalone',

@@ -166,7 +166,7 @@ Semua perubahan penting pada aplikasi ServiceKu dicatat di sini.
 
 ## [1.0.0] - Rilis Awal
 ### Ditambahkan
-- Pencatatan transaksi service elektronik (data pelanggan, perangkat, kerusakan, teknisi, status).
+- Pencatatan transaksi service elektronic (data pelanggan, perangkat, kerusakan, teknisi, status).
 - Manajemen stok sparepart dengan riwayat mutasi.
 - Biaya jasa, diskon (persen/nominal), dan garansi service.
 - Laporan keuangan: pendapatan, HPP sparepart, pengeluaran operasional, laba rugi, grafik, export CSV.
