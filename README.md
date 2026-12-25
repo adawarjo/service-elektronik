@@ -1,9 +1,9 @@
-# ServiceKu - Sistem Pencatatan Service Elektronik
+# ServiceKu - Sistem Pencatatan Service Elektronic
 
 **Versi saat ini: v2.9.2** — lihat [CHANGELOG.md](CHANGELOG.md) untuk riwayat lengkap perubahan tiap versi. Nomor versi didefinisikan di `version.php` (terpisah dari `config.php` supaya update versi tidak perlu menyentuh file konfigurasi utama), dan tampil otomatis di footer aplikasi & halaman login.
 
 Aplikasi web berbasis **PHP native (PDO) + MySQL + Bootstrap 5** untuk mengelola:
-- Transaksi service elektronik (TV, HP, Laptop, Kulkas, dll)
+- Transaksi service elektronic (TV, HP, Laptop, Kulkas, dll)
 - Stok sparepart (masuk/keluar otomatis saat dipakai service)
 - Biaya jasa, diskon, dan garansi service
 - Laporan keuangan (pendapatan, HPP, pengeluaran, laba rugi)
