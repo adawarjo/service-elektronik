@@ -8,7 +8,7 @@ define('DB_NAME', 'service_elektronik');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 
-define('APP_NAME', 'ServiceKu - Sistem Service Elektronic');
+define('APP_NAME', 'ServiceKu - Sistem Service Elektronik');
 define('BASE_URL', '/service-elektronik'); // sesuaikan dengan folder di server, tanpa trailing slash
 define('BACKUP_DIR', __DIR__ . '/backups/');
 

@@ -1,5 +1,5 @@
 -- =====================================================
--- DATABASE: SISTEM PENCATATAN SERVICE ELEKTRONIC
+-- DATABASE: SISTEM PENCATATAN SERVICE ELEKTRONIK
 -- =====================================================
 CREATE DATABASE IF NOT EXISTS service_elektronik CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE service_elektronik;

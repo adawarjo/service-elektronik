@@ -1,7 +1,7 @@
     </div><!-- /.page-content -->
 
     <footer class="app-footer">
-        &copy; <?= date('Y') ?> <?= htmlspecialchars($settings['nama_usaha']) ?> &mdash; Sistem Pencatatan Service Elektronic
+        &copy; <?= date('Y') ?> <?= htmlspecialchars($settings['nama_usaha']) ?> &mdash; Sistem Pencatatan Service Elektronik
         <span class="text-muted">&bull; v<?= APP_VERSION ?></span>
     </footer>
 </div><!-- /.main-content -->
