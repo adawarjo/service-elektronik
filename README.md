@@ -1,7 +1,4 @@
-Warning: truncated output (original token count: 4283)
-Total output lines: 230
-
-# ServiceKu - Sistem Pencatatan Service Elektronik
+﻿# ServiceKu - Sistem Pencatatan Service Elektronik
 
 **Versi saat ini: v2.9.2** â€” lihat [CHANGELOG.md](CHANGELOG.md) untuk riwayat lengkap perubahan tiap versi. Nomor versi didefinisikan di `version.php` (terpisah dari `config.php` supaya update versi tidak perlu menyentuh file konfigurasi utama), dan tampil otomatis di footer aplikasi & halaman login.
 
@@ -108,7 +105,35 @@ Aplikasi ini sudah mendukung **PWA (Progressive Web App)** â€” bisa di-inst
 
 > **Wajib HTTPS.** PWA hanya berfungsi di situs HTTPS (kecuali localhost). Situs Anda yang sudah HTTPS otomatis mendukung ini, tidak perlu setup tambahan apa pun.
 
-**File terkait:** `manifest.php` (info aplikasi), `sw.js` (Service Worker, wajib di root domain/folder aplikasi supaya scope-nya benar), `offline.html` (halaman saat tanpa koneksi), `assets/icons/` (ikon a…783 tokens truncated…difilter di daftar sparepart.
+**File terkait:** `manifest.php` (info aplikasi), `sw.js` (Service Worker, wajib di root domain/folder aplikasi supaya scope-nya benar), `offline.html` (halaman saat tanpa koneksi), `assets/icons/` (ikon aplikasi berbagai ukuran).
+
+## 7. Satu Invoice, Banyak Perangkat
+
+Satu transaksi service (1 invoice) sekarang bisa berisi **banyak perangkat** dari 1 pelanggan sekaligus â€” misalnya pelanggan datang membawa TV dan Laptop bersamaan, cukup 1 invoice, tekan **"Tambah Perangkat"** untuk menambah blok perangkat baru dalam invoice yang sama.
+
+Setiap perangkat punya data sendiri-sendiri:
+- Jenis perangkat, merk, nomor seri (scan barcode)
+- Keluhan/kerusakan, teknisi, status pengerjaan
+- Biaya jasa & sparepart yang dipakai (masing-masing perangkat)
+- Tanggal selesai & masa garansi sendiri
+
+Sedangkan yang berlaku untuk keseluruhan invoice: pelanggan, tanggal masuk, diskon, status pembayaran & jumlah dibayar. Total invoice dihitung otomatis dari jumlah semua perangkat di dalamnya.
+
+> **Sudah pernah install versi sebelumnya dengan data sungguhan?** JANGAN import ulang `database.sql` (akan menghapus data lama). Jalankan **`perbaiki_migrasi.sql`** â€” **backup database dulu** (`mysqldump -u root -p service_elektronik > backup.sql`), lalu jalankan file tersebut. Skrip ini otomatis mendeteksi nama foreign key & kondisi tabel Anda saat ini (tidak perlu tebak-tebak manual), **aman dijalankan berkali-kali** meski sebagian migrasi sudah pernah berjalan sebelumnya â€” jadi cocok dipakai baik untuk migrasi pertama kali maupun untuk memperbaiki migrasi yang sempat gagal/macet di tengah jalan. Data pelanggan, sparepart, dan riwayat transaksi lama akan tetap ada, otomatis dikonversi jadi 1 perangkat per invoice lama.
+
+## 8. Invoice + TTE (Tanda Tangan Elektronik & QR Code)
+
+Menu **Cetak Invoice â†’ Invoice + TTE** menghasilkan invoice dengan QR code sebagai tanda tangan elektronik. QR code ini bisa di-scan siapa pun (pelanggan, auditor, dll) untuk membuka **halaman verifikasi publik** (`verify.php`) yang menampilkan ringkasan invoice tersebut langsung dari database â€” tanpa perlu login â€” sebagai bukti bahwa invoice itu tercatat resmi di sistem dan bukan dokumen palsu.
+
+- Tiap invoice punya `verify_token` unik & acak (48 karakter) yang jadi dasar URL verifikasi â€” tidak bisa ditebak-tebak dari nomor invoice biasa.
+- Halaman verifikasi (`verify.php`) sengaja dibuat publik (tidak perlu login) karena memang ditujukan untuk pelanggan/pihak luar yang scan QR dari invoice fisik.
+- QR code dibuat langsung di browser (client-side) pakai library `qrcode.js`, disimpan lokal di `assets/js/qrcode.min.js` (bukan dari CDN eksternal) â€” supaya tetap jalan walau CDN diblokir jaringan/hosting, dan invoice bisa dicetak tanpa koneksi internet ke pihak ketiga.
+
+> **Sudah pernah install versi sebelumnya?** Jalankan `migrasi_tte_qrcode.sql` â€” **backup dulu**, aman dijalankan berkali-kali. Invoice lama otomatis diberi token verifikasi baru.
+
+## 9. Kategori Sparepart
+
+Menu **Kategori Sparepart** untuk mengelola daftar kategori (TV, Laptop, HP, Kulkas, dll) secara terpusat â€” tambah, edit, hapus. Field "Kategori" di form Tambah/Edit Sparepart sekarang berupa dropdown yang sumbernya dari menu ini (bukan ketik bebas lagi), supaya penamaan kategori konsisten dan bisa difilter di daftar sparepart.
 
 Menghapus kategori yang masih dipakai sparepart **tidak akan menghapus sparepart-nya** â€” sparepart tsb otomatis jadi "Tanpa Kategori", akan diberi peringatan dulu sebelum konfirmasi hapus.
 
@@ -202,4 +227,3 @@ Semua notifikasi (berhasil/gagal simpan, dsb.) dan konfirmasi hapus data kini me
 - Laba Bersih = Total Pendapatan âˆ’ HPP Sparepart âˆ’ Pengeluaran Operasional.
 - Semua harga disimpan sebagai DECIMAL(15,2) agar akurat untuk perhitungan uang.
 - Gunakan HTTPS di production, dan pertimbangkan menambahkan CSRF token bila akan digunakan multi-user secara luas.
-

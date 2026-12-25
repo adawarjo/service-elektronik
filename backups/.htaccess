@@ -1,0 +1,13 @@
+# Cegah akses langsung ke file backup database dari browser.
+# Semua unduhan HARUS lewat backup/download.php (yang mewajibkan login).
+#
+# Pakai IfModule supaya kompatibel di Apache 2.2 MAUPUN 2.4+ tanpa bentrok
+# (mencampur "Require all denied" dgn "Deny from all" tanpa IfModule bisa
+# bikin sebagian hosting/LiteSpeed menolak seluruh .htaccess = HTTP 500).
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order deny,allow
+    Deny from all
+</IfModule>

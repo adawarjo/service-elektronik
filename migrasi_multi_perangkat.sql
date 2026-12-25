@@ -1,0 +1,20 @@
+-- =====================================================
+-- FILE INI SUDAH TIDAK DIPAKAI LAGI — JANGAN DIJALANKAN.
+-- =====================================================
+-- Skrip migrasi di file ini TIDAK aman dijalankan lebih dari sekali
+-- (bisa menyebabkan error seperti "Duplicate key name" atau
+-- "Unknown column" jika sebagian langkah migrasi sudah pernah berhasil).
+--
+-- GUNAKAN FILE INI SEBAGAI GANTINYA:
+--   perbaiki_migrasi.sql
+--
+-- File tersebut melakukan hal yang sama (migrasi ke skema 1 invoice =
+-- banyak perangkat), TAPI aman dijalankan berkali-kali karena setiap
+-- langkah mengecek dulu kondisi database Anda saat ini sebelum
+-- mengubah apa pun. Cocok dipakai baik untuk migrasi pertama kali,
+-- maupun untuk memperbaiki migrasi yang sempat gagal/macet di tengah jalan.
+--
+-- Langkah:
+-- 1. Backup dulu: mysqldump -u root -p service_elektronik > backup.sql
+-- 2. Buka & jalankan: perbaiki_migrasi.sql
+-- =====================================================
