@@ -1,4 +1,4 @@
-# ServiceKu - Sistem Pencatatan Service Elektronic
+# ServiceKu - Sistem Pencatatan Service Elektronik
 
 **Versi saat ini: v2.9.2** — lihat [CHANGELOG.md](CHANGELOG.md) untuk riwayat lengkap perubahan tiap versi. Nomor versi didefinisikan di `version.php` (terpisah dari `config.php` supaya update versi tidak perlu menyentuh file konfigurasi utama), dan tampil otomatis di footer aplikasi & halaman login.
 
